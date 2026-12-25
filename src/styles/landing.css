@@ -179,3 +179,22 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
     font-size: 15px;
   }
 }
+
+@media (min-width: 1024px) {
+  .header__wrapper,
+  .main-menu,
+  .main-menu__list {
+    align-items: center;
+  }
+  .main-menu__list li,
+  .main-menu__list li a {
+    display: flex;
+    align-items: center;
+  }
+  .main-menu__list li {
+    height: 44px;
+  }
+  .main-menu__list li a {
+    height: 44px;
+  }
+}
