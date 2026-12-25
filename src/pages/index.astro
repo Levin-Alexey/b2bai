@@ -1,0 +1,7 @@
+---
+// Лендинг отдаётся как есть (сырой HTML из WordPress-выгрузки),
+// без парсинга Astro-шаблона. Правки лендинга — в src/landing.html.
+import landingHtml from '../landing.html?raw';
+---
+
+<Fragment set:html={landingHtml} />

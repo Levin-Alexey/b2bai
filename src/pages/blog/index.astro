@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title="Блог — NEURON_AI" description="Статьи о внедрении ИИ в компаниях, обучении команд и практических кейсах NEURON_AI">
+  <h1 class="mb-3 text-4xl font-bold text-white">Блог</h1>
+  <p class="mb-10 text-site-black-40">Статьи о внедрении ИИ, обучении команд и практических кейсах.</p>
+
+  {posts.length === 0 ? (
+    <p class="text-site-black-40">Пока нет статей. Загляните позже!</p>
+  ) : (
+    <ul class="grid gap-6 sm:grid-cols-2">
+      {posts.map((post) => (
+        <li>
+          <a
+            href={`/blog/${post.id}/`}
+            class="block h-full rounded-xl border border-site-black-60 bg-site-black-60/20 p-6 transition-colors hover:border-site-purple"
+          >
+            <time class="text-sm text-site-black-40" datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+            <h2 class="mt-2 mb-2 text-xl font-semibold text-white">{post.data.title}</h2>
+            <p class="text-sm text-site-black-20">{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {post.data.tags.map((tag) => (
+                  <li class="rounded-full border border-site-black-60 px-3 py-1 text-xs text-site-purple">{tag}</li>
+                ))}
+              </ul>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</BaseLayout>

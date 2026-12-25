@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'NEURON_AI — корпоративная школа обучения искусственному интеллекту' } = Astro.props;
+
+const navLinks = [
+  { href: '/#programs', label: 'Программы' },
+  { href: '/#formats', label: 'Форматы' },
+  { href: '/#cases', label: 'Кейсы' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/blog/', label: 'Блог' },
+];
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-site-black font-sans text-site-black-10 antialiased">
+    <header class="border-b border-site-black-60">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+        <a href="/" class="text-lg font-bold tracking-wide text-white">
+          NEURON<span class="text-site-purple">_</span>AI
+        </a>
+        <nav>
+          <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class:list={[
+                    'transition-colors hover:text-site-purple',
+                    link.href === '/blog/' && Astro.url.pathname.startsWith('/blog')
+                      ? 'text-site-purple'
+                      : 'text-site-black-20',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-6 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-site-black-60">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-site-black-40">
+        <p>© {new Date().getFullYear()} NEURON_AI — школа обучения ИИ для компаний</p>
+        <div class="flex gap-5">
+          <a href="https://t.me/easycode_blog" class="transition-colors hover:text-site-purple">Telegram</a>
+          <a href="https://vk.ru/levin_am" class="transition-colors hover:text-site-purple">VK</a>
+          <a href="https://www.youtube.com/@easy-Code" class="transition-colors hover:text-site-purple">YouTube</a>
+          <a href="mailto:levin@neuronai.pro" class="transition-colors hover:text-site-purple">Почта</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

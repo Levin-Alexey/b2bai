@@ -5,6 +5,9 @@
 /dist/
 /dist-ssr/
 
+# Astro generated types and cache
+/.astro/
+
 # Local environment files
 .env
 .env.*
