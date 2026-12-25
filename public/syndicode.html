@@ -114,6 +114,146 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 .main-menu__list li a {
   white-space: nowrap;
 }
+.footer__copy {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+}
+.footer__links {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+.footer__link {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.footer__social-link:hover {
+  border-color: #c69bff;
+  background: rgba(198, 155, 255, 0.14);
+}
+.footer__social-link:focus-visible {
+  outline: 2px solid #c69bff;
+  outline-offset: 3px;
+}
+.footer__social-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.speaker__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+  grid-template-areas: "copy portrait";
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding: clamp(28px, 5vw, 64px);
+  border: 1px solid rgba(30, 31, 45, 0.06);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(30, 31, 45, 0.08);
+}
+.speaker__copy {
+  grid-area: copy;
+  min-width: 0;
+}
+.speaker__eyebrow {
+  margin: 0 0 14px;
+  color: #8a5bc1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.speaker__name {
+  margin: 0 0 20px;
+}
+.speaker__role {
+  margin: 0 0 28px;
+  padding-left: 18px;
+  border-left: 3px solid #c69bff;
+  color: #33333d;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.speaker__bio p {
+  margin: 0 0 18px;
+  color: #555560;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.speaker__bio p:last-child {
+  margin-bottom: 0;
+}
+.speaker__portrait {
+  grid-area: portrait;
+  position: relative;
+  isolation: isolate;
+}
+.speaker__portrait::before {
+  position: absolute;
+  z-index: -1;
+  inset: 14px -14px -14px 14px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(198, 155, 255, 0.55), rgba(198, 155, 255, 0.08));
+  content: "";
+}
+.speaker__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: center 24%;
+  box-shadow: 0 18px 44px rgba(30, 31, 45, 0.15);
+}
+@media (max-width: 900px) {
+  .speaker__card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "portrait"
+      "copy";
+    gap: 36px;
+  }
+  .speaker__portrait {
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+}
+@media (max-width: 600px) {
+  .speaker__card {
+    gap: 28px;
+    padding: 24px;
+    border-radius: 22px;
+  }
+  .speaker__role {
+    margin-bottom: 22px;
+  }
+  .speaker__bio p {
+    font-size: 15px;
+  }
+}
 </style></head>
 <body class="home wp-singular page-template-default page page-id-80591 wp-embed-responsive wp-theme-syndicode2 body no-js">
 <img alt="NEURON_AI" class="syndicode-image" decoding="async" loading="lazy" src="data:image/png;base64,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" title="NEURON_AI">
@@ -294,7 +434,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 													<img alt="Базовый и продвинутый трек для инженеров и офиса" class="case-studies__cover" decoding="async" src="./img/65021.jpg">
 												<div class="heading heading--3 case-studies__title">Строительная компания | Обучение 30 сотрудников<img alt="Стрелка вправо" class="case-studies__arrow" decoding="async" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNiAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxwYXRoIGQ9Ik0xNC41MzY4IDBMMTMuMDIxMSAxLjYxOTgzTDIxLjg2MzIgMTAuODc2TDAgMTAuODc2TDAgMTMuMTI0TDIxLjg2MzIgMTMuMTI0TDEzLjAyMTEgMjIuMzgwMkwxNC41MzY4IDI0TDI2IDEyTDE0LjUzNjggMFoiCgkJICBmaWxsPSIjQzY5QkZGIi8+Cjwvc3ZnPgo=">
 						</div>
-						<span class="tag tag--black">McCarthy Building Companies</span>
+						<span class="tag tag--black">Для инженеров и офиса</span>
 					</a>
 				</li>
 							<li class="case-studies__item">
@@ -302,7 +442,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 													<img alt="Внедрение LLM в подготовку учебных материалов" class="case-studies__cover" decoding="async" src="./img/20285.jpg">
 												<div class="heading heading--3 case-studies__title">Ювелирный завод | Команда контента и R&amp;D<img alt="Стрелка вправо" class="case-studies__arrow" decoding="async" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNiAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxwYXRoIGQ9Ik0xNC41MzY4IDBMMTMuMDIxMSAxLjYxOTgzTDIxLjg2MzIgMTAuODc2TDAgMTAuODc2TDAgMTMuMTI0TDIxLjg2MzIgMTMuMTI0TDEzLjAyMTEgMjIuMzgwMkwxNC41MzY4IDI0TDI2IDEyTDE0LjUzNjggMFoiCgkJICBmaWxsPSIjQzY5QkZGIi8+Cjwvc3ZnPgo=">
 						</div>
-						<span class="tag tag--black">MedYouCate</span>
+						<span class="tag tag--black">Для контента и R&amp;D</span>
 					</a>
 				</li>
 							<li class="case-studies__item">
@@ -310,7 +450,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 													<img alt="Автоматизация отчётности и анализа документов" class="case-studies__cover" decoding="async" src="./img/1334.jpg">
 												<div class="heading heading--3 case-studies__title">Лизинговая компания | Отдел аналитики и рисков<img alt="Стрелка вправо" class="case-studies__arrow" decoding="async" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNiAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxwYXRoIGQ9Ik0xNC41MzY4IDBMMTMuMDIxMSAxLjYxOTgzTDIxLjg2MzIgMTAuODc2TDAgMTAuODc2TDAgMTMuMTI0TDIxLjg2MzIgMTMuMTI0TDEzLjAyMTEgMjIuMzgwMkwxNC41MzY4IDI0TDI2IDEyTDE0LjUzNjggMFoiCgkJICBmaWxsPSIjQzY5QkZGIi8+Cjwvc3ZnPgo=">
 						</div>
-						<span class="tag tag--black">Maxwell</span>
+						<span class="tag tag--black">Для аналитики и рисков</span>
 					</a>
 				</li>
 							<li class="case-studies__item">
@@ -318,7 +458,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 													<img alt="Ускорение проверки контрактов с соблюдением ИБ" class="case-studies__cover" decoding="async" src="./img/96149.jpg">
 												<div class="heading heading--3 case-studies__title">Транспортная компания | Комплаенс и договоры<img alt="Стрелка вправо" class="case-studies__arrow" decoding="async" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjYiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNiAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxwYXRoIGQ9Ik0xNC41MzY4IDBMMTMuMDIxMSAxLjYxOTgzTDIxLjg2MzIgMTAuODc2TDAgMTAuODc2TDAgMTMuMTI0TDIxLjg2MzIgMTMuMTI0TDEzLjAyMTEgMjIuMzgwMkwxNC41MzY4IDI0TDI2IDEyTDE0LjUzNjggMFoiCgkJICBmaWxsPSIjQzY5QkZGIi8+Cjwvc3ZnPgo=">
 						</div>
-						<span class="tag tag--black">Swift Comply</span>
+						<span class="tag tag--black">Для договоров и комплаенса</span>
 					</a>
 				</li>
 					</ul>
@@ -579,6 +719,28 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 
 
 
+<!-- SPEAKER start -->
+<section class="section speaker" id="speaker">
+	<div class="wrapper speaker__wrapper">
+		<div class="speaker__card">
+			<div class="speaker__copy">
+				<p class="speaker__eyebrow">Спикер и корпоративный тренер</p>
+				<h2 class="heading heading--2 speaker__name">Алексей Левин</h2>
+				<p class="speaker__role">Основатель и Technical Lead ИИ-компании Neuron_AI · Архитектор информационных систем · Корпоративный тренер по ИИ</p>
+				<div class="speaker__bio">
+					<p>Практикующий архитектор ИИ-решений и владелец компании по интеграции искусственного интеллекта в бизнес-процессы с опытом реализации более 100 проектов. Последние 3 года специализируется на внедрении ИИ и сквозной автоматизации для реального сектора — от аналитики и клиентского сервиса до сложных корпоративных контуров.</p>
+					<p>Сочетает глубокую академическую базу с прикладной инженерией: магистр МТУСИ по направлению «Архитектура информационных систем» (диплом с отличием). Автор научных статей по внедрению искусственного интеллекта в центры обработки данных (ЦОДы).</p>
+					<p>Преподает программирование в Университете Иннополис. Провел корпоративное обучение для команд Сбера, Билайна и МЮЗ. На занятиях переводит сложные технологии на язык бизнес-задач, измеримого ROI и рабочих архитектур.</p>
+				</div>
+			</div>
+			<div class="speaker__portrait">
+				<img class="speaker__image" src="./img/DSC_338122222.jpg" alt="Алексей Левин, основатель и корпоративный тренер по ИИ">
+			</div>
+		</div>
+	</div>
+</section>
+<!-- SPEAKER end -->
+
 
 <!-- ACCORDION start -->
 <section class="section accordion" id="faq">
@@ -634,7 +796,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	<div class="wrapper footer__wrapper"><section class="section footer__cta" style="padding: 64px 0 48px;">
             <h2 class="heading heading--2 footer__cta-heading" style="color: #ffffff; margin-bottom: 20px;">Готовы обучить вашу команду?</h2>
             <p class="caption" style="color: #B1B5C3; margin-bottom: 32px;">Расскажите о задачах ваших отделов, и мы подберём базовую или продвинутую программу обучения ИИ и пришлём подробное предложение.</p>
-            <a class="button button--purple" href="mailto:hello@neuronai.school">hello@neuronai.school</a>
+            <a class="button button--purple" href="#contact-us">Рассказать о задаче</a>
         </section>
         <div class="footer__copy">
             <p class="footer__copy-text">© 2026 NEURON_AI. Все права защищены.</p>
@@ -644,6 +806,17 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
                 <a class="footer__link" href="#process">Процесс</a>
                 <a class="footer__link" href="#departments">Отделы</a>
                 <a class="footer__link" href="#faq">FAQ</a>
+            </div>
+            <div class="footer__socials" aria-label="Социальные сети">
+                <a class="footer__social-link" href="https://t.me/easycode_blog" target="_blank" rel="noopener noreferrer">
+                    <img class="footer__social-icon" src="./img/tg.png" alt="" width="28" height="28">Telegram
+                </a>
+                <a class="footer__social-link" href="https://vk.ru/levin_am" target="_blank" rel="noopener noreferrer">
+                    <img class="footer__social-icon" src="./img/vk.png" alt="" width="28" height="28">ВКонтакте
+                </a>
+                <a class="footer__social-link" href="https://www.youtube.com/@easy-Code" target="_blank" rel="noopener noreferrer">
+                    <img class="footer__social-icon" src="./img/yt.png" alt="" width="28" height="28">YouTube
+                </a>
             </div>
         </div>
         </div></footer>
