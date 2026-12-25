@@ -10,32 +10,37 @@ const formatDate = (date: Date) =>
   date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
-<BaseLayout title="Блог — NEURON_AI" description="Статьи о внедрении ИИ в компаниях, обучении команд и практических кейсах NEURON_AI">
-  <h1 class="mb-3 text-4xl font-bold text-white">Блог</h1>
-  <p class="mb-10 text-site-black-40">Статьи о внедрении ИИ, обучении команд и практических кейсах.</p>
+<BaseLayout
+  title="Блог — NEURON_AI"
+  description="Статьи о внедрении ИИ в компаниях, обучении команд и практических кейсах NEURON_AI"
+>
+  <header class="blog-hero">
+    <h1 class="blog-hero__title">Блог</h1>
+    <p class="blog-hero__subtitle">Статьи о внедрении ИИ, обучении команд и практических кейсах.</p>
+  </header>
 
   {posts.length === 0 ? (
-    <p class="text-site-black-40">Пока нет статей. Загляните позже!</p>
+    <p class="blog-empty">Пока нет статей. Загляните позже!</p>
   ) : (
-    <ul class="grid gap-6 sm:grid-cols-2">
+    <ul class="blog-list">
       {posts.map((post) => (
-        <li>
-          <a
-            href={`/blog/${post.id}/`}
-            class="block h-full rounded-xl border border-site-black-60 bg-site-black-60/20 p-6 transition-colors hover:border-site-purple"
-          >
-            <time class="text-sm text-site-black-40" datetime={post.data.pubDate.toISOString()}>
+        <li class="blog-card">
+          <a class="blog-card__link" href={`/blog/${post.id}/`}>
+            <time class="blog-card__date" datetime={post.data.pubDate.toISOString()}>
               {formatDate(post.data.pubDate)}
             </time>
-            <h2 class="mt-2 mb-2 text-xl font-semibold text-white">{post.data.title}</h2>
-            <p class="text-sm text-site-black-20">{post.data.description}</p>
-            {post.data.tags.length > 0 && (
-              <ul class="mt-4 flex flex-wrap gap-2">
-                {post.data.tags.map((tag) => (
-                  <li class="rounded-full border border-site-black-60 px-3 py-1 text-xs text-site-purple">{tag}</li>
-                ))}
-              </ul>
-            )}
+            <div>
+              <h2 class="blog-card__title">{post.data.title}</h2>
+              <p class="blog-card__description">{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <ul class="blog-card__tags">
+                  {post.data.tags.map((tag) => (
+                    <li class="blog-card__tag">{tag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <span class="blog-card__arrow" aria-hidden="true">→</span>
           </a>
         </li>
       ))}

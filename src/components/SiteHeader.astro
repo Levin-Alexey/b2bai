@@ -1,0 +1,55 @@
+---
+// Шапка сайта — разметка и классы перенесены с лендинга (src/landing.html).
+// Стили — в src/styles/landing.css. Ссылки-якоря ведут на главную (/#...), т.к.
+// компонент используется и на страницах блога.
+const navItems = [
+  { href: '/#programs', label: 'Программы' },
+  { href: '/#formats', label: 'Форматы' },
+  { href: '/#cases', label: 'Кейсы' },
+  { href: '/#process', label: 'Процесс' },
+  { href: '/#departments', label: 'Отделы' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/blog/', label: 'Блог' },
+];
+
+const pathname = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/blog/' ? pathname.startsWith('/blog') : pathname === href;
+---
+
+<header class="header">
+  <div class="wrapper header__wrapper">
+    <a class="header__logo-holder" href="/">
+      <span class="main-logo main-logo--text">NEURON_AI</span>
+    </a>
+
+    <nav class="main-menu">
+      <ul class="main-menu__list" id="menu-header-neuronai">
+        {navItems.map((item) => (
+          <li class="menu-item">
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <button aria-label="Открыть меню" class="header__open-mobile-menu" type="button">Меню</button>
+
+    <a class="button button--purple header__cta" href="/#contact-us">Связаться с нами</a>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <header class="mobile-menu__header">
+    <span class="main-logo main-logo--text">NEURON_AI</span>
+    <button aria-label="Закрыть меню" class="mobile-menu__close-button" type="button">Закрыть</button>
+  </header>
+  <ul class="mobile-menu__list" id="menu-mobile-neuronai">
+    {navItems.map((item) => (
+      <li class="menu-item">
+        <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+  <a class="button button--purple mobile-menu__cta" href="/#contact-us">Связаться с нами</a>
+</div>
