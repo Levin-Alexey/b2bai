@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://b2bai.neuronai.pro/sitemap.xml
