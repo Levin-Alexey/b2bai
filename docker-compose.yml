@@ -1,0 +1,8 @@
+services:
+  b2bai:
+    build: .
+    image: ghcr.io/${IMAGE_NAME:-levin-alexey/b2bai}:latest
+    container_name: b2bai_app
+    restart: always
+    ports:
+      - "127.0.0.1:7862:7860"
