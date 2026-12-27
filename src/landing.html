@@ -1011,15 +1011,15 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 												
 <div class="wpcf7 no-js" data-wpcf7-id="5" dir="ltr" id="wpcf7-f5-o1" lang="ru">
 <div class="screen-reader-response"><p aria-atomic="true" aria-live="polite" role="status"></p> <ul></ul></div>
-<form action="#" aria-label="Форма обратной связи" class="wpcf7-form init" data-status="init" method="post" novalidate="novalidate" onsubmit="return false">
+<form action="#" aria-label="Форма обратной связи" class="wpcf7-form init" data-status="init" method="post" novalidate="novalidate">
 <div class="contacts__form-row contacts__form-row--stacked">
 	<label class="contacts__form-label">
 <span>Имя *</span>
 <span class="wpcf7-form-control-wrap" data-name="user-name"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" maxlength="400" name="user-name" size="40" type="text" value=""></span>
 </label>
 <label class="contacts__form-label">
-<span>Email *</span>
-<span class="wpcf7-form-control-wrap" data-name="user-email"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" maxlength="400" name="user-email" size="40" type="email" value=""></span>
+<span>Способ связи *</span>
+<span class="wpcf7-form-control-wrap" data-name="user-email"><input aria-invalid="false" aria-required="true" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" maxlength="400" name="user-email" size="40" type="text" value=""></span>
 </label>
 </div>
 <div class="contacts__form-row contacts__form-row--full">
@@ -1037,7 +1037,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	</p>
 </div>
 
-<p><button class="button button--purple wpcf7-form-control wpcf7-submit" disabled id="submit" type="submit">Отправить</button>
+<p><button class="button button--purple wpcf7-form-control wpcf7-submit"   id="submit" type="submit">Отправить</button>
 </p><p class="akismet-fields-container" data-prefix="_wpcf7_ak_" style="display: none !important;"><label>Δ<textarea cols="45" maxlength="100" name="_wpcf7_ak_hp_textarea" rows="8"></textarea></label>
 </p><div aria-hidden="true" class="wpcf7-response-output"></div>
 </form>
@@ -1066,7 +1066,87 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 				</div>
 
 			</div>
-			<!-- CONTACTS end -->
+			<script>
+	const contactUsLinks = document.querySelectorAll('a[href*="#contact-us"]');
+	const contactUsPopup = document.querySelector('.contact-us-popup');
+	const closePopupButton = contactUsPopup.querySelector('.contact-us-popup__close-button');
+
+	if (contactUsLinks.length) {
+		contactUsLinks.forEach((contactUsLink) => {
+			contactUsLink.addEventListener('click', (evt) => {
+				evt.preventDefault();
+				if (window.syndicode2LoadFormAssets) { window.syndicode2LoadFormAssets(); }
+				contactUsPopup.classList.add('contact-us-popup--active');
+			});
+		});
+
+		closePopupButton.addEventListener('click', () => {
+			contactUsPopup.classList.remove('contact-us-popup--active');
+		});
+	}
+
+	// Отправка формы в Yandex Cloud Functions (route=site-edu)
+	const form = contactUsPopup.querySelector('#wpcf7-f5-o1 form');
+	const submitBtn = form ? form.querySelector('#submit') : null;
+	const loader = contactUsPopup.querySelector('.loader');
+	const responseBox = contactUsPopup.querySelector('.contacts__form-response');
+	const outputBox = form ? form.querySelector('.wpcf7-response-output') : null;
+
+	const WEBHOOK_URL = 'https://functions.yandexcloud.net/d4elq26r01ld467o1v63?route=site-edu&secret=WEBHOOK_SECRET';
+
+	if (form) {
+		// На случай, если disabled не снят в разметке
+		if (submitBtn) submitBtn.disabled = false;
+
+		form.addEventListener('submit', async (evt) => {
+			evt.preventDefault();
+
+			const formData = new FormData(form);
+			const payload = {
+				'user-name': (formData.get('user-name') || '').toString().trim(),
+				'user-email': (formData.get('user-email') || '').toString().trim(),
+				'user-message': (formData.get('user-message') || '').toString().trim(),
+			};
+
+			if (!payload['user-name'] || !payload['user-email'] || !payload['user-message']) {
+				if (outputBox) {
+					outputBox.textContent = 'Пожалуйста, заполните все обязательные поля.';
+					outputBox.style.display = 'block';
+				}
+				return;
+			}
+
+			if (outputBox) outputBox.style.display = 'none';
+			if (loader) loader.classList.add('loader--active');
+			if (submitBtn) submitBtn.disabled = true;
+
+			try {
+				const res = await fetch(WEBHOOK_URL, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify(payload),
+				});
+
+				if (!res.ok) {
+					throw new Error(`HTTP ${res.status}`);
+				}
+
+				form.reset();
+				if (responseBox) responseBox.classList.add('contacts__form-response--active');
+			} catch (err) {
+				console.error('Ошибка отправки формы:', err);
+				if (outputBox) {
+					outputBox.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз чуть позже.';
+					outputBox.style.display = 'block';
+				}
+			} finally {
+				if (loader) loader.classList.remove('loader--active');
+				if (submitBtn) submitBtn.disabled = false;
+			}
+		});
+	}
+</script>
+
 		</div>
 	</div>
 </div>
