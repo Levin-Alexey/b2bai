@@ -1012,6 +1012,18 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 		opacity: 1;
 		appearance: auto;
 	}
+
+	.contact-us-popup .contacts__form-consent-hint {
+		display: block;
+		margin: 4px 0 0 26px;
+		color: #b42318;
+		font-size: 14px;
+	}
+
+	.contact-us-popup #submit[aria-disabled="true"] {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
 </style>
 <div class="contact-us-popup">
 	<div class="contact-us-popup__inner">
@@ -1060,8 +1072,8 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	</p>
 </div>
 
-<p class="contacts__form-consent"><label><input id="personal-data-consent" required type="checkbox"> <span><sup>*</sup>Отправляя форму и сообщение, Вы соглашаетесь с <a href="https://b2bai.neuronai.pro/politika-obrabotki-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> и <a href="https://b2bai.neuronai.pro/soglasie-na-obrabotku-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</a>.</span></label></p>
-<p><button class="button button--purple wpcf7-form-control wpcf7-submit" disabled id="submit" type="submit">Отправить</button>
+<p class="contacts__form-consent"><label><input aria-describedby="personal-data-consent-hint" id="personal-data-consent" required type="checkbox"> <span><sup>*</sup>Отправляя форму и сообщение, Вы соглашаетесь с <a href="https://b2bai.neuronai.pro/politika-obrabotki-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> и <a href="https://b2bai.neuronai.pro/soglasie-na-obrabotku-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</a>.</span></label><span class="contacts__form-consent-hint" id="personal-data-consent-hint" role="status"></span></p>
+<p><button aria-disabled="true" class="button button--purple wpcf7-form-control wpcf7-submit" disabled id="submit" type="submit">Отправить</button>
 </p><p class="akismet-fields-container" data-prefix="_wpcf7_ak_" style="display: none !important;"><label>Δ<textarea cols="45" maxlength="100" name="_wpcf7_ak_hp_textarea" rows="8"></textarea></label>
 </p><div aria-hidden="true" class="wpcf7-response-output"></div>
 </form>
@@ -1108,6 +1120,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	const form = contactUsPopup.querySelector('#wpcf7-f5-o1 form');
 	const submitBtn = form ? form.querySelector('#submit') : null;
 	const consentCheckbox = form ? form.querySelector('#personal-data-consent') : null;
+	const consentHint = form ? form.querySelector('#personal-data-consent-hint') : null;
 	const loader = contactUsPopup.querySelector('.loader');
 	const responseBox = contactUsPopup.querySelector('.contacts__form-response');
 	const outputBox = form ? form.querySelector('.wpcf7-response-output') : null;
@@ -1116,16 +1129,28 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 
 	if (form) {
 		if (submitBtn && consentCheckbox) {
-			submitBtn.disabled = !consentCheckbox.checked;
+			submitBtn.disabled = false;
+			submitBtn.setAttribute('aria-disabled', String(!consentCheckbox.checked));
 			consentCheckbox.addEventListener('change', () => {
-				submitBtn.disabled = !consentCheckbox.checked;
+				submitBtn.setAttribute('aria-disabled', String(!consentCheckbox.checked));
+				if (consentCheckbox.checked) {
+					if (consentHint) consentHint.textContent = '';
+					consentCheckbox.removeAttribute('aria-invalid');
+				}
 			});
 		}
 
 		form.addEventListener('submit', async (evt) => {
 			evt.preventDefault();
 
-			if (!consentCheckbox || !consentCheckbox.checked) return;
+			if (!consentCheckbox || !consentCheckbox.checked) {
+				if (consentHint) consentHint.textContent = 'Пожалуйста, подтвердите согласие.';
+				if (consentCheckbox) {
+					consentCheckbox.setAttribute('aria-invalid', 'true');
+					consentCheckbox.focus();
+				}
+				return;
+			}
 
 			const formData = new FormData(form);
 			const payload = {
@@ -1167,7 +1192,10 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 				}
 			} finally {
 				if (loader) loader.classList.remove('loader--active');
-				if (submitBtn && consentCheckbox) submitBtn.disabled = !consentCheckbox.checked;
+				if (submitBtn && consentCheckbox) {
+					submitBtn.disabled = false;
+					submitBtn.setAttribute('aria-disabled', String(!consentCheckbox.checked));
+				}
 			}
 		});
 	}
