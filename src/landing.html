@@ -991,7 +991,10 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	}
 
 	.contact-us-popup .contacts__form-consent {
+		display: block !important;
 		margin: 0 0 16px;
+		color: var(--color-black);
+		visibility: visible;
 	}
 
 	.contact-us-popup .contacts__form-consent label {
@@ -1003,7 +1006,11 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 
 	.contact-us-popup .contacts__form-consent input {
 		flex: 0 0 auto;
+		width: 18px;
+		height: 18px;
 		margin-top: 5px;
+		opacity: 1;
+		appearance: auto;
 	}
 </style>
 <div class="contact-us-popup">
@@ -1053,7 +1060,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	</p>
 </div>
 
-<p class="contacts__form-consent"><label><input id="personal-data-consent" required type="checkbox"> <span>Вы соглашаетесь с <a href="/politika-obrabotki-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> и <a href="/soglasie-na-obrabotku-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</a>.</span></label></p>
+<p class="contacts__form-consent"><label><input id="personal-data-consent" required type="checkbox"> <span><sup>*</sup>Отправляя форму и сообщение, Вы соглашаетесь с <a href="https://b2bai.neuronai.pro/politika-obrabotki-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> и <a href="https://b2bai.neuronai.pro/soglasie-na-obrabotku-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</a>.</span></label></p>
 <p><button class="button button--purple wpcf7-form-control wpcf7-submit" disabled id="submit" type="submit">Отправить</button>
 </p><p class="akismet-fields-container" data-prefix="_wpcf7_ak_" style="display: none !important;"><label>Δ<textarea cols="45" maxlength="100" name="_wpcf7_ak_hp_textarea" rows="8"></textarea></label>
 </p><div aria-hidden="true" class="wpcf7-response-output"></div>
