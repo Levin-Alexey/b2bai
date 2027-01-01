@@ -989,6 +989,22 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	.contact-us-popup .contacts__form-row--stacked .contacts__form-label {
 		margin: 0;
 	}
+
+	.contact-us-popup .contacts__form-consent {
+		margin: 0 0 16px;
+	}
+
+	.contact-us-popup .contacts__form-consent label {
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+		cursor: pointer;
+	}
+
+	.contact-us-popup .contacts__form-consent input {
+		flex: 0 0 auto;
+		margin-top: 5px;
+	}
 </style>
 <div class="contact-us-popup">
 	<div class="contact-us-popup__inner">
@@ -1037,16 +1053,12 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	</p>
 </div>
 
-<p><button class="button button--purple wpcf7-form-control wpcf7-submit"   id="submit" type="submit">Отправить</button>
+<p class="contacts__form-consent"><label><input id="personal-data-consent" required type="checkbox"> <span>Вы соглашаетесь с <a href="/politika-obrabotki-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> и <a href="/soglasie-na-obrabotku-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</a>.</span></label></p>
+<p><button class="button button--purple wpcf7-form-control wpcf7-submit" disabled id="submit" type="submit">Отправить</button>
 </p><p class="akismet-fields-container" data-prefix="_wpcf7_ak_" style="display: none !important;"><label>Δ<textarea cols="45" maxlength="100" name="_wpcf7_ak_hp_textarea" rows="8"></textarea></label>
 </p><div aria-hidden="true" class="wpcf7-response-output"></div>
 </form>
 </div>
-						<div class="contacts__form-information">
-							<p class="text">
-								<sup>*</sup>Отправляя форму и сообщение, Вы соглашаетесь с <a href="/politika-obrabotki-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> и <a href="/soglasie-na-obrabotku-personalnyh-dannyh/" target="_blank" rel="noopener noreferrer">Согласием на обработку персональных данных</a>.
-							</p>
-						</div>
 						<div class="loader loader--absolute">
 							<div class="loader__component"></div>
 						</div>
@@ -1088,6 +1100,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	// Отправка формы в Yandex Cloud Functions (route=site-edu)
 	const form = contactUsPopup.querySelector('#wpcf7-f5-o1 form');
 	const submitBtn = form ? form.querySelector('#submit') : null;
+	const consentCheckbox = form ? form.querySelector('#personal-data-consent') : null;
 	const loader = contactUsPopup.querySelector('.loader');
 	const responseBox = contactUsPopup.querySelector('.contacts__form-response');
 	const outputBox = form ? form.querySelector('.wpcf7-response-output') : null;
@@ -1095,11 +1108,17 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 	const WEBHOOK_URL = 'https://functions.yandexcloud.net/d4elq26r01ld467o1v63?route=site-edu&secret=WEBHOOK_SECRET';
 
 	if (form) {
-		// На случай, если disabled не снят в разметке
-		if (submitBtn) submitBtn.disabled = false;
+		if (submitBtn && consentCheckbox) {
+			submitBtn.disabled = !consentCheckbox.checked;
+			consentCheckbox.addEventListener('change', () => {
+				submitBtn.disabled = !consentCheckbox.checked;
+			});
+		}
 
 		form.addEventListener('submit', async (evt) => {
 			evt.preventDefault();
+
+			if (!consentCheckbox || !consentCheckbox.checked) return;
 
 			const formData = new FormData(form);
 			const payload = {
@@ -1141,7 +1160,7 @@ body, .caption, .text, .button, .main-menu__link, .main-menu__list li a,
 				}
 			} finally {
 				if (loader) loader.classList.remove('loader--active');
-				if (submitBtn) submitBtn.disabled = false;
+				if (submitBtn && consentCheckbox) submitBtn.disabled = !consentCheckbox.checked;
 			}
 		});
 	}
